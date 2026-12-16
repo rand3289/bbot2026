@@ -87,15 +87,13 @@ module frame2(){ // frame with a brake support
 module hingeBridge(){
     difference(){
         union(){
-            t(0,0,-2) b(WIDTH,8,22);     // beam
-            t(0,9,0) r(90,0,0) c(30,25); // bearing block
-            t(0,9,-7)  b(25,30,12);      // makes bearing block bottom square
-            t(0,0,10)   b(WIDTH,4,5);    // top bar for rigidity
+            t(0,0,0)    b(WIDTH,8,25); // beam
+            t(0,9,0)    b(25,30,25);   // bearing block
 
-            t(W4,4,-2)   b(8,16,22);  // wing 1
+            t(W4,4,0)   b(8,16,25);  // wing 1
             t(W4,12,0)  r(45,0,0) b(8,12.72,12.72);
 
-            t(-W4,4,-2)  b(8,16,22); // wing 2
+            t(-W4,4,0)  b(8,16,25); // wing 2
             t(-W4,12,0) r(45,0,0) b(8,12.72,12.72);
         }
         t(0,7.5,0)     r(90,0,0) c(30,22); // pipe and bearing hole
@@ -105,7 +103,7 @@ module hingeBridge(){
         t(-(W-12),0,0) b(8.1,8.1,8.1);     // cube hole for hinges
         t(40,13,0)    r(0,90,0) c(30,3.6); // screw hole in wing
         t(-40,13,0)   r(0,90,0) c(30,3.6); // screw hole in wing
-        r(0,90,0)     c(120,3);            // 2 screw holes on sides
+//        r(0,90,0)     c(120,3);            // 2 screw holes on sides
 
         t(10,16,-7)  c(20,3); // front screw holes
         t(-10,16,-7) c(20,3);
@@ -125,7 +123,7 @@ module hingeSide(){
             t(0,52,0) b(8,10,8);  // bridge connector
         }
         r(0,90,0) c(10,25.8);        // hinge hole
-        t(0,53,0) r(0,90,0) c(10,3); // screw hole
+//        t(0,53,0) r(0,90,0) c(10,3); // screw hole
         t(0,40,0) r(0,90,0) c(10,3); // screw hole
     }
 }
@@ -192,9 +190,9 @@ module foot(){ // implicit union
         c(15,15.5);        // stem
         r(90,0,0) c(20,3); // screwhole
     }
-    difference(){   // print support
+    difference(){ // print support - break it off after printing
         union(){
-            t(0,0,0.1)  c(15,21.5); // brake it off after printing
+            t(0,0,0.1)  c(15,21.5); // 
             t(0,0,-0.5) c(14,22.3);
         }
         c(16,20.9); // 0.3mm wall
@@ -246,7 +244,8 @@ if($preview){
 } else { // rendering for 3D printing
     t(200,0,0)   foot();
     t(290,0,0)   r(90,0,90)  stiffBar();
-    t(330,0,0)   r(90,0,0) axle2(170);  // len depends on PVC pipe length
+    pipeLen=131;
+    t(330,0,0)   r(90,0,0) axle2(50+pipeLen); // len depends on PVC pipe length
     t(250,40,0)  r(90,45,180) axle1(); // fixed length for each joint
     t(250,-40,0) r(90,45,0)   axle1(); // need 2 per joint
     t(205,50,0)  sleve();              // need 2 per joint
