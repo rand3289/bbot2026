@@ -24,7 +24,7 @@ w = l*12; // bar width
 d = 95/2; // disk brakes are 95mm in diameter (matches an HD platelet size)
 c = 10;   // fits into 10mm center hole in the disk (in case you drilled before marking)
 
-module tachole(){
+module tachole(){ // pushpin hole
     difference(){
         c(h,c);
         c(2*h, p); // hole for a pin
@@ -83,10 +83,10 @@ module bolt_protector(){
     }
 }
 
-t(-50,-35,0) disk_holder();
-t(-50, 35, 1.5) press();
-t(-50, 10,0) r(0,90,0) bolt_protector();
-t(-50,-10,0) r(0,90,0) bolt_protector();
+//t(-50,-35,0) disk_holder();
+//t(-50, 35, 1.5) press();
+//t(-50, 10,0) r(0,90,0) bolt_protector();
+//t(-50,-10,0) r(0,90,0) bolt_protector();
 
 
 // up-down pole slider for testing a leg
@@ -125,12 +125,18 @@ module motorCoupler(){
         c(22, 12);
         t(0,0,8) b(sq,sq,8); // 8mm shaft
         intersection(){      // 6mm motor shaft
-            d=6.3;
+            d=6;
             c(24,d);
             t(0.5,0,0) b(d,d,24);
             // shaft's flat side is 0.5mm in
         }        
     }    
+}
+
+
+module rib(){
+    b(11,2,50);
+    t(0,0,25)r(90,0,0) c(2,11);
 }
 
 // this part is specific to the gear motor I am using
@@ -141,17 +147,20 @@ module motorMount(){
             c(2,37);                        // flange
             cylinder(h=28,r1=9,r2=12.5);    // lower
             t(0,0,42) c(28,25);             // upper (bearing+pipe)
-            r(0,0,30)  t(10,0,2) b(11,2,5); // 6 ribs
-            r(0,0,90)  t(10,0,2) b(11,2,5);
-            r(0,0,150) t(10,0,2) b(11,2,5);
-            r(0,0,210) t(10,0,2) b(11,2,5);
-            r(0,0,270) t(10,0,2) b(11,2,5);
-            r(0,0,330) t(10,0,2) b(11,2,5);
+            r(0,0,30)  t(10,0,25) rib();    // 6 ribs
+            r(0,0,90)  t(10,0,25) rib();
+            r(0,0,150) t(10,0,25) rib();
+            r(0,0,210) t(10,0,25) rib();
+            r(0,0,270) t(10,0,25) rib();
+            r(0,0,330) t(10,0,25) rib();
         }
         t(0,0,-1.1) cylinder(h=30,r1=7,r2=10); // lower hole
         t(0,0,42) c(28.1,22.2);          // upper hole
-        t(0,0,44) r(90,0,0) c(40,3);     // holes for attaching the pvc pipe
-        t(0,0,48) r(0,90,0) c(40,3);     // holes for attaching the pvc pipe
+
+        t(0,0,40) r(90,0,30)  t(0,0,10)  c(30,3); // holes for attaching the pvc pipe
+        t(0,0,45) r(90,0,-30) t(0,0,-10) c(30,3); // holes for attaching the pvc pipe
+        t(0,0,50) r(0,90,0)   t(0,0,-10) c(30,3); // holes for attaching the pvc pipe
+
         r(0,0,0)   t(15.6,0,0) c(5,3.6); // 6 motor flange holes
         r(0,0,60)  t(15.6,0,0) c(5,3.6);
         r(0,0,120) t(15.6,0,0) c(5,3.6);
