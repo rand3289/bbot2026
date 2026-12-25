@@ -138,9 +138,10 @@ module legSocket(){ // attaches pipe to lower joint
     difference(){
         union(){
             t(0,6.5,0) b(28,21,16); // block
-            flatten() t(0,27,0) r(90,0,0) c(20,25); // pipe
-            t(-24,8,0) r(0,0,45)  b(48,8,8); // bar
-            t(24,8,0)  r(0,0,-45) b(48,8,8); // bar
+//            flatten() t(0,27,0) r(90,0,0) c(20,25); // pipe
+            flatten()  t(0,27,0)  b(25,20,25); // pipe block
+            t(-24,8,0) r(0,0,45)  b(48,8,8);   // bar
+            t(24,8,0)  r(0,0,-45) b(48,8,8);   // bar
             t(0,27,16) b(18,8,20); // servo support
         }
         t(0,28,0)  r(90,0,0) c(20,21.5); // pvc pipe hole
@@ -214,6 +215,8 @@ module sleve(len=14.1){
     pipe(len, 8.4+1.8, 8.4); // len, od, id // 0.9mm wall
 }
 
+//t(32,-160,16.5) r(30,0,0) b(4.68,12,12); // test brakes 
+//t(25,-160,16.5) b(4.68,16,12);
 
 if(is_undef(skipdraw)){ // set skipdraw=true for quick debugging of individual parts
 if($preview){
