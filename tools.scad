@@ -155,7 +155,7 @@ module motorMount(){
             r(0,0,330) t(10,0,25) rib();
         }
         t(0,0,-1.1) cylinder(h=30,r1=7,r2=10); // lower hole
-        t(0,0,42) c(28.1,22.2);          // upper hole
+        t(0,0,42) c(28.1,21.6); // upper (pvc pipe) hole
 
         t(0,0,40) r(90,0,30)  t(0,0,10)  c(30,3); // holes for attaching the pvc pipe
         t(0,0,45) r(90,0,-30) t(0,0,-10) c(30,3); // holes for attaching the pvc pipe
