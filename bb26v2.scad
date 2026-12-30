@@ -205,9 +205,13 @@ module axle1(len=W+1){
     t(0,0,-3) c(len-6,shaft_round);   // bearings mount here
 }
 
+// octogonal axle for ease of printing. Print with a brim.
 module axle2(len){
-    b(shaft_square,shaft_square,len); // 2 gear mounts
-    c(len-12,shaft_round);            // bearings mount here
+    $fn=8;
+    r(0,0,22.5) union(){ // rotate octagon to fall flat on a print table
+        b(shaft_square,shaft_square,len); // 2 gear mounts
+        cylinder(h=len-12,r=shaft_round/2,center=true); // bearings mount here
+    }
 }
 
 // spacer between two bearings around axle1() to lock bearings in place
@@ -247,7 +251,7 @@ if($preview){
 } else { // rendering for 3D printing
     t(200,0,0)   foot();
     t(290,0,0)   r(90,0,90)  stiffBar();
-    pipeLen=131;
+    pipeLen=138;
     t(330,0,0)   r(90,0,0) axle2(50+pipeLen); // len depends on PVC pipe length
     t(250,40,0)  r(90,45,180) axle1(); // fixed length for each joint
     t(250,-40,0) r(90,45,0)   axle1(); // need 2 per joint
